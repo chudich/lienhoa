@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liên Hoa Độn</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0d0a07;
+    --paper: #1a1410;
+    --paper-2: #221a14;
+    --border: #5c3d1e;
+    --gold: #c9922a;
+    --gold-light: #e8b84b;
+    --text: #e8d9c0;
+    --text-dim: #94836d;
+    --glow: rgba(201,146,42,0.16);
+    --green: #6dbf6d;
+    --red-soft: #e07070;
+    --blue-soft: #9dbfcf;
+    --purple-soft: #c9a2e0;
+    --orange: #e0a870;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif', serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(100,50,10,0.16) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(80,20,10,0.12) 0%, transparent 60%);
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 16px 72px;
+  }
+
+  header.app-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    text-shadow: 0 0 28px rgba(201,146,42,0.38);
+  }
+
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    font-style: italic;
+  }
+
+  /* Top bar: Tabs + Options toggle */
+  .topbar {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    flex: 1 1 320px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Noto Serif', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active { background: rgba(201,146,42,0.14); color: var(--gold-light); }
+  .tab-btn:hover:not(.active) { background: rgba(201,146,42,0.06); color: var(--text); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Options drawer */
+  .options-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: none;
+  }
+  .options-panel.open { display: block; animation: fadeIn 0.25s ease; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    align-items: center;
+  }
+
+  .opt-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+  }
+
+  .opt-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 0.8rem;
+  }
+  .opt-toggle input { accent-color: var(--gold); cursor: pointer; }
+
+  /* Input section */
+  .input-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .input-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .input-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+
+  label {
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  input[type="number"], select {
+    background: rgba(0,0,0,0.42);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-family: 'Noto Serif', serif;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input[type="number"]:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--glow);
+  }
+  select option { background: #1a1410; }
+
+  .hint { font-size: 0.72rem; color: var(--text-dim); font-style: italic; }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    padding: 8px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--gold-light);
+    font-family: 'Noto Serif', serif;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: rgba(201,146,42,0.16); }
+  .btn.primary { background: rgba(201,146,42,0.14); }
+  .btn-sm {
+    border-color: rgba(148,131,109,0.55);
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    padding: 8px 13px;
+  }
+  .btn-sm:hover { border-color: var(--text); color: var(--text); background: rgba(255,255,255,0.04); }
+
+  /* Results */
+  .result-area { display: none; }
+  .result-area.visible { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .result-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill-btn {
+    border: 1px solid rgba(92,61,30,0.7);
+    background: var(--paper);
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    font-family: 'Noto Serif', serif;
+  }
+  .pill-btn.active {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(201,146,42,0.14);
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(92,61,30,0.45);
+    border-radius: 8px;
+    font-size: 0.72rem;
+    align-items: center;
+  }
+  .legend-ta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid rgba(92,61,30,0.3);
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Cards grid - flow layout without overlap */
+  .que-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .que-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .que-card.chinh-card {
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(201,146,42,0.14);
+  }
+  .que-card.cqdc-hit {
+    box-shadow: inset 0 0 0 1px rgba(255,154,60,0.55);
+  }
+
+  .card-header {
+    background: rgba(201,146,42,0.09);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .card-title { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em; text-transform: uppercase; }
+  .card-badges { display: inline-flex; align-items: center; gap: 5px; }
+  .hao-badge {
+    font-size: 0.66rem;
+    color: var(--red-soft);
+    background: rgba(200,80,80,0.12);
+    border: 1px solid rgba(200,80,80,0.32);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .chu-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: rgba(0,0,0,0.28);
+  }
+
+  .que-cols { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; flex: 1; }
+  .que-col { display: flex; flex-direction: column; padding: 8px 5px 10px; text-align: center; }
+  .col-divider { background: rgba(92,61,30,0.45); }
+  .col-head { font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+
+  .que-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 3px;
+  }
+  .sep-line { border: none; border-top: 1px solid rgba(92,61,30,0.38); margin: 4px auto; width: 65%; }
+
+  .vq { display: inline-flex; flex-direction: column; gap: 2.5px; align-items: center; }
+  .vq-line { width: 26px; height: 4px; border-radius: 2px; }
+  .vq-line.broken { background: transparent !important; display: flex; justify-content: space-between; }
+  .vq-line.broken::before, .vq-line.broken::after { content: ''; width: 44%; height: 100%; border-radius: 1px; display: block; }
+  .col-chinh .vq-line, .col-chinh .vq-line.broken::before, .col-chinh .vq-line.broken::after { background: #e8c97a; }
+  .col-ho .vq-line, .col-ho .vq-line.broken::before, .col-ho .vq-line.broken::after { background: var(--blue-soft); }
+  .col-bien .vq-line, .col-bien .vq-line.broken::before, .col-bien .vq-line.broken::after { background: var(--purple-soft); }
+
+  .lt-pill {
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.1;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.32);
+  }
+  body.hide-lt .lt-pill { display: none; }
+
+  body.compact-cards .que-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
+  body.compact-cards .que-slot { min-height: 36px; }
+  body.compact-cards .vq-line { width: 22px; height: 3.5px; }
+
+  /* Luc Than section */
+  .luc-section { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .luc-title { font-family: 'Cinzel Decorative', serif; font-size: 0.98rem; color: var(--gold-light); margin-bottom: 12px; }
+  .luc-form {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .que-select-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 180px; }
+
+  .luc-result { display: none; }
+  .luc-result.visible { display: block; animation: fadeIn 0.3s ease; }
+
+  .verdict-banner {
+    border-radius: 8px; padding: 16px 18px; margin-bottom: 14px;
+    border: 1px solid; display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .verdict-banner.pos { background: rgba(60,160,60,0.08); border-color: rgba(100,200,100,0.28); }
+  .verdict-banner.neg { background: rgba(180,50,50,0.08); border-color: rgba(220,100,100,0.28); }
+  .verdict-banner.neu { background: rgba(201,146,42,0.08); border-color: rgba(201,146,42,0.28); }
+  .verdict-score { text-align: center; min-width: 84px; }
+  .verdict-score-num { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .pos .verdict-score-num { color: var(--green); }
+  .neg .verdict-score-num { color: var(--red-soft); }
+  .neu .verdict-score-num { color: var(--gold-light); }
+  .verdict-score-label { font-size: 0.66rem; color: var(--text-dim); margin-top: 4px; }
+  .verdict-text { flex: 1; min-width: 200px; }
+  .verdict-headline { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .pos .verdict-headline { color: var(--green); }
+  .neg .verdict-headline { color: var(--red-soft); }
+  .neu .verdict-headline { color: var(--gold-light); }
+  .verdict-desc { font-size: 0.82rem; color: var(--text); line-height: 1.65; }
+
+  .score-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .score-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 6px; border: 1px solid; }
+  .score-row.positive { background: rgba(109,191,109,0.07); border-color: rgba(109,191,109,0.25); }
+  .score-row.negative { background: rgba(224,112,112,0.07); border-color: rgba(224,112,112,0.25); }
+  .score-row.neutral  { background: rgba(224,168,112,0.07); border-color: rgba(224,168,112,0.25); }
+  .score-row.warn     { background: rgba(224,112,112,0.12); border-color: rgba(224,112,112,0.45); }
+  .score-label { font-size: 0.78rem; color: var(--text-dim); flex: 1; line-height: 1.5; }
+  .score-label b { color: var(--text); }
+  .score-val { font-size: 0.98rem; font-weight: 700; min-width: 68px; text-align: right; }
+  .score-row.positive .score-val { color: var(--green); }
+  .score-row.negative .score-val, .score-row.warn .score-val { color: var(--red-soft); }
+  .score-row.neutral .score-val { color: var(--orange); }
+
+  .canh-bao-block { border-radius: 8px; padding: 13px 16px; margin-bottom: 10px; border: 1px solid; }
+  .canh-bao-block.tot   { background: rgba(109,191,109,0.07); border-color: rgba(109,191,109,0.3); }
+  .canh-bao-block.xau   { background: rgba(224,112,112,0.08); border-color: rgba(224,112,112,0.4); }
+  .canh-bao-block.trung { background: rgba(224,168,112,0.07); border-color: rgba(224,168,112,0.3); }
+  .canh-bao-title { font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+  .canh-bao-block.tot .canh-bao-title { color: var(--green); }
+  .canh-bao-block.xau .canh-bao-title { color: var(--red-soft); }
+  .canh-bao-block.trung .canh-bao-title { color: var(--orange); }
+  .canh-bao-body { font-size: 0.8rem; color: var(--text); line-height: 1.65; }
+
+  .divider-line { border: none; border-top: 1px solid rgba(92,61,30,0.35); margin: 10px 0; }
+
+  .cqdc-banner {
+    background: linear-gradient(135deg, rgba(255,100,0,0.11), rgba(255,180,0,0.06));
+    border: 1px solid rgba(255,154,60,0.5); border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .cqdc-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .cqdc-title { font-size: 0.8rem; font-weight: 700; color: #ff9a3c; margin-bottom: 3px; }
+  .cqdc-desc { font-size: 0.76rem; color: var(--text); line-height: 1.6; }
+
+  /* Modules Manager Dock */
+  .modules-dock {
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .modules-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .module-slot {
+    background: var(--paper);
+    border: 1px solid rgba(92,61,30,0.7);
+    border-radius: 7px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .module-slot summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 14px;
+    background: var(--paper-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--gold-light);
+  }
+  .module-slot summary::-webkit-details-marker { display: none; }
+  .mod-status {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,146,42,0.35);
+    color: var(--text-dim);
+  }
+  .mod-status.ready { color: var(--green); border-color: rgba(109,191,109,0.45); }
+  .module-body { padding: 12px 14px; font-size: 0.82rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <h1>Liên Hoa Độn Pháp</h1>
+    <p class="subtitle">Lập quẻ · Tính lực · Sức khoẻ Lục Thân</p>
+  </header>
+
+  <div class="topbar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(1)">Thượng + Hạ</button>
+      <button class="tab-btn" onclick="switchTab(2)">Thượng + Hạ + Hào Động</button>
+    </div>
+    <button class="btn btn-sm" type="button" onclick="toggleOptionsPanel()">⚙ Tùy chọn</button>
+    <button class="btn btn-sm" type="button" onclick="copySummary()">📋 Sao chép</button>
+  </div>
+
+  <div class="options-panel" id="optionsPanel">
+    <div class="options-grid">
+      <div class="opt-item">
+        <label>Mật độ thẻ quẻ</label>
+        <select id="optDensity" onchange="applyDisplayOptions()">
+          <option value="normal" selected>Đầy đủ (thoáng)</option>
+          <option value="compact">Gọn (nhiều thẻ/hàng)</option>
+        </select>
+      </div>
+      <div class="opt-item">
+        <label>Hiển thị</label>
+        <label class="opt-toggle">
+          <input type="checkbox" id="optShowLt" checked onchange="applyDisplayOptions()">
+          Hiện nhãn Lục Thân trên quẻ
+        </label>
+      </div>
+      <div class="opt-item">
+        <label>Tự động</label>
+        <label class="opt-toggle">
+          <input type="checkbox" id="optAutoLuc" checked>
+          Tự tính lực TA sau khi lập quẻ
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel active" id="panel1">
+    <div class="input-section">
+      <div class="input-row">
+        <div class="input-group">
+          <label>Số Thượng</label>
+          <input type="number" id="t1_thuong" min="1" placeholder="vd: 3">
+        </div>
+        <div class="input-group">
+          <label>Số Hạ</label>
+          <input type="number" id="t1_ha" min="1" placeholder="vd: 1">
+        </div>
+      </div>
+      <p class="hint" style="margin-bottom:14px">Hào động = (Thượng + Hạ) ÷ 6 lấy số dư · Dư = 0 → Hào 6</p>
+      <div class="btn-row">
+        <button class="btn primary" onclick="compute(1)">Lập Quẻ</button>
+        <button class="btn btn-sm" onclick="randomInput(1)">Ngẫu Nhiên</button>
+        <button class="btn btn-sm" onclick="clearAll(1)">Xoá</button>
+      </div>
+    </div>
+    <div class="result-area" id="result1"></div>
+  </div>
+
+  <div class="tab-panel" id="panel2">
+    <div class="input-section">
+      <div class="input-row">
+        <div class="input-group">
+          <label>Số Thượng</label>
+          <input type="number" id="t2_thuong" min="1" placeholder="vd: 5">
+        </div>
+        <div class="input-group">
+          <label>Số Hạ</label>
+          <input type="number" id="t2_ha" min="1" placeholder="vd: 8">
+        </div>
+        <div class="input-group">
+          <label>Số Hào Động</label>
+          <input type="number" id="t2_hao" min="1" placeholder="vd: 3">
+          <span class="hint">Số ÷ 6 lấy dư → hào · Dư=0→Hào 6</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="compute(2)">Lập Quẻ</button>
+        <button class="btn btn-sm" onclick="randomInput(2)">Ngẫu Nhiên</button>
+        <button class="btn btn-sm" onclick="clearAll(2)">Xoá</button>
+      </div>
+    </div>
+    <div class="result-area" id="result2"></div>
+  </div>
+
+  <section class="modules-dock" id="modulesDock">
+    <div class="modules-head">
+      <div class="luc-title" style="margin:0">🧩 Các Module Luận Giải</div>
+      <div class="btn-row">
+        <button class="btn btn-sm" type="button" onclick="setAllModulesOpen(true)">Mở hết</button>
+        <button class="btn btn-sm" type="button" onclick="setAllModulesOpen(false)">Thu gọn</button>
+      </div>
+    </div>
+
+    <details class="module-slot" data-module="khongthoituong" open>
+      <summary><span>Không Thời Tượng</span><span class="mod-status" id="status_khongthoituong">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_khongthoituong">Chưa có kết quả quẻ.</div>
+    </details>
+    <details class="module-slot" data-module="chuyentuong">
+      <summary><span>Chuyển Tượng</span><span class="mod-status" id="status_chuyentuong">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_chuyentuong">Chưa có kết quả quẻ.</div>
+    </details>
+    <details class="module-slot" data-module="dichtu">
+      <summary><span>Dịch Từ</span><span class="mod-status" id="status_dichtu">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_dichtu">Chưa có kết quả quẻ.</div>
+    </details>
+    <details class="module-slot" data-module="dichtuplus">
+      <summary><span>Dịch Từ Plus</span><span class="mod-status" id="status_dichtuplus">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_dichtuplus">Chưa có kết quả quẻ.</div>
+    </details>
+    <details class="module-slot" data-module="thedung">
+      <summary><span>Thể Dụng</span><span class="mod-status" id="status_thedung">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_thedung">Chưa có kết quả quẻ.</div>
+    </details>
+    <details class="module-slot" data-module="trangthai">
+      <summary><span>Trạng Thái</span><span class="mod-status" id="status_trangthai">Chờ dữ liệu</span></summary>
+      <div class="module-body" id="slot_trangthai">Chưa có kết quả quẻ.</div>
+    </details>
+  </section>
+</div>
+
+<script>
+const QUE_TEN = ['','Kiền','Đoài','Ly','Chấn','Tốn','Khảm','Cấn','Khôn'];
+const HANH    = {1:'Kim',2:'Kim',3:'Hỏa',4:'Mộc',5:'Mộc',6:'Thủy',7:'Thổ',8:'Thổ'};
+const SINH_BANG = {1:[6],2:[6],3:[7,8],4:[3],5:[3],6:[4,5],7:[1,2],8:[1,2]};
+const KHAC_BANG = {1:[4,5],2:[4,5],3:[1,2],4:[7,8],5:[7,8],6:[3],7:[6],8:[6]};
+const AM_DUONG  = {1:'D',2:'A',3:'A',4:'D',5:'A',6:'D',7:'D',8:'A'};
+const QUE_BIT   = {1:[1,1,1],2:[0,1,1],3:[1,0,1],4:[0,0,1],5:[1,1,0],6:[0,1,0],7:[1,0,0],8:[0,0,0]};
+const LT_COLOR  = {'TA':'#e8b84b','P':'#9dbfcf',"P'":'#7ab8cc','C':'#c9a2e0',"C'":'#b48dd0','T':'#6dbf6d',"T'":'#52aa52','Q':'#e07070',"Q'":'#cc5555','H':'#d4c06a'};
+const DIEM = {1:1,2:0.5,3:0.25,4:0.125,5:0.05};
+
+const coSinh   = (a,b) => !!SINH_BANG[a]?.includes(b);
+const coKhac   = (a,b) => !!KHAC_BANG[a]?.includes(b);
+const dongHanh = (a,b) => a!==b && HANH[a]===HANH[b];
+const ten      = q => QUE_TEN[q]||'?';
+const fmtS     = v => (v>=0?'+':'')+v.toFixed(3);
+
+function capGiua(a,b){
+  const key=[Math.min(a,b),Math.max(a,b)].join('-');
+  return {'1-3':1,'2-4':1,'1-2':2,'3-4':2,'1-4':2,'2-3':2,'3-5':5,'4-6':5,'1-5':5,'2-6':5,'5-6':5}[key]||0;
+}
+function capHaoKhac(a,b){
+  const key=[Math.min(a,b),Math.max(a,b)].join('-');
+  return {'1-3':2,'2-4':2,'1-4':3,'2-3':3,'1-2':3,'3-4':3}[key]||3;
+}
+
+function vach(q){
+  if(!q||!QUE_BIT[q]) return '<span style="color:var(--text-dim)">?</span>';
+  return `<span class="vq">${QUE_BIT[q].map(b=>
+    b===1?'<span class="vq-line"></span>':'<span class="vq-line broken"></span>'
+  ).join('')}</span>`;
+}
+
+function bitsToQue(b3,b2,b1){ return {'111':1,'011':2,'101':3,'001':4,'110':5,'010':6,'100':7,'000':8}[`${b3}${b2}${b1}`]; }
+const chia8 = n => { let r=n%8; return r===0?8:r; };
+const chia6 = n => { let r=n%6; return r===0?6:r; };
+
+function bienQue(q,hao,vi){
+  let b=[...QUE_BIT[q]];
+  let i=vi==='thuong'?[null,null,null,null,2,1,0][hao]:[null,2,1,0][hao];
+  b[i]=b[i]===1?0:1;
+  return bitsToQue(b[0],b[1],b[2]);
+}
+function hoQue(t,h){
+  const bT=QUE_BIT[t],bH=QUE_BIT[h];
+  return {thuong:bitsToQue(bT[1],bT[2],bH[0]),ha:bitsToQue(bT[2],bH[0],bH[1])};
+}
+function lapQue(sT,sH,sD){
+  const thuong=chia8(sT),ha=chia8(sH),hao=chia6(sD);
+  const ho=hoQue(thuong,ha);
+  let bT=thuong,bH=ha;
+  if(hao>=4&&hao<=6) bT=bienQue(thuong,hao,'thuong');
+  else bH=bienQue(ha,hao,'ha');
+  return {thuong,ha,hao,hoThuong:ho.thuong,hoHa:ho.ha,bienThuong:bT,bienHa:bH,sT:thuong,sH:ha};
+}
+const soVong=h=>h===3||h===6?5:(h===1||h===4?9:13);
+
+function tinhDay(sT0,sH0,sD0){
+  const q1=lapQue(sT0,sH0,sD0);
+  const res=[q1]; let cT=q1.sT,cH=q1.sH,cD=q1.hao;
+  for(let i=2;i<=soVong(q1.hao);i++){
+    const nT=cT+4,nH=cH+6,nD=cD+4;
+    const q=lapQue(nT,nH,nD); res.push(q);
+    cT=chia8(nT); cH=chia8(nH); cD=chia6(nD);
+  }
+  return res;
+}
+
+function xacDinhTaQuai(q1){ return q1.hao>=1&&q1.hao<=3?q1.thuong:q1.ha; }
+function lucThan(ta,queB){
+  if(queB===ta) return 'TA';
+  const cungAD=AM_DUONG[ta]===AM_DUONG[queB];
+  if(coSinh(queB,ta))  return cungAD?"P'":'P';
+  if(coSinh(ta,queB))  return cungAD?"C'":'C';
+  if(coKhac(ta,queB))  return cungAD?"T'":'T';
+  if(coKhac(queB,ta))  return cungAD?"Q'":'Q';
+  if(dongHanh(ta,queB)) return 'H';
+  return '';
+}
+
+function phatHienCQDC(pos,target){
+  const sl=[1,2,3,4].filter(p=>pos[p]===target).length;
+  let coQ=false,coP=false,coH=false;
+  for(let p=1;p<=4;p++){
+    if(pos[p]===target) continue;
+    if(coKhac(pos[p],target)) coQ=true;
+    if(coSinh(pos[p],target)) coP=true;
+    if(dongHanh(pos[p],target)&&!coSinh(pos[p],target)&&!coKhac(pos[p],target)) coH=true;
+  }
+  const active=sl>=3&&coQ&&!coP&&!coH;
+  if(!active) return {active:false};
+  const heSo=sl>=4?1.8:1.5;
+  return {active,soLuong:sl,bonus:DIEM[2]*2*heSo,heSo};
+}
+
+function tinhLucToanBoTach(results,target){
+  let duocSinhP=0,duocTroH=0,biKhacQ=0,haoTanC=0,haoKhacT=0,cqdcBonus=0;
+  let cqdcKTs=[];
+  results.forEach((q,ki)=>{
+    const pos={1:q.thuong,2:q.ha,3:q.hoThuong,4:q.hoHa,5:q.bienThuong,6:q.bienHa};
+    const myPos=Object.entries(pos).filter(([,v])=>v===target).map(([k])=>+k);
+    if(!myPos.length) return;
+    const cqdc=phatHienCQDC(pos,target);
+    if(cqdc.active){ cqdcBonus+=cqdc.bonus; cqdcKTs.push(ki+1); }
+    for(const myP of myPos){
+      for(let op=1;op<=6;op++){
+        if(op===myP) continue;
+        const oq=pos[op],cap=capGiua(myP,op);
+        if(!cap) continue;
+        const oBien=op>=5,mBien=myP>=5;
+        const validBien=oBien&&!mBien&&((op===5&&myP===1)||(op===6&&myP===2));
+        if(oBien&&!mBien&&!validBien) continue;
+        if(coSinh(oq,target)) duocSinhP+=DIEM[cap];
+        if(!oBien&&coKhac(oq,target)) biKhacQ+=DIEM[cap];
+        if(!oBien&&!mBien&&dongHanh(oq,target)&&!coSinh(oq,target)&&!coKhac(oq,target)) duocTroH+=DIEM[cap];
+      }
+      if(myP<=4){
+        for(let op=1;op<=6;op++){
+          if(op===myP) continue;
+          const oq=pos[op],cap=capGiua(myP,op);
+          if(!cap) continue;
+          if(coKhac(target,oq)) haoKhacT+=DIEM[capHaoKhac(myP,op)];
+          if(coSinh(target,oq)) haoTanC+=DIEM[cap];
+        }
+      }
+    }
+  });
+  return {duocSinhP,duocTroH,biKhacQ,haoTanC,haoKhacT,cqdcBonus,cqdcKTs,
+          tongNet:duocSinhP+duocTroH+cqdcBonus-biKhacQ-haoTanC-haoKhacT};
+}
+
+function chuKhongThoiLucThan(q,taQuai){
+  const chuQue=(q.hao>=1&&q.hao<=3)?q.thuong:q.ha;
+  return taQuai?lucThan(taQuai,chuQue):'';
+}
+
+function makeCard(q,i,taQuai){
+  const lbl=i===0?'Quẻ Chính':`Không Thời ${i+1}`;
+  const pos={1:q.thuong,2:q.ha,3:q.hoThuong,4:q.hoHa,5:q.bienThuong,6:q.bienHa};
+  const hasCQDC=!!phatHienCQDC(pos,taQuai).active;
+
+  const pill=queNum=>{
+    if(!taQuai) return '';
+    const lt=lucThan(taQuai,queNum);
+    return lt?`<span class="lt-pill" style="color:${LT_COLOR[lt]||'#aaa'}">${lt}</span>`:'';
+  };
+  const chuLt=chuKhongThoiLucThan(q,taQuai);
+  const chuColor=chuLt?(LT_COLOR[chuLt]||'#aaa'):'transparent';
+
+  return `<div class="que-card ${i===0?'chinh-card':''} ${hasCQDC?'cqdc-hit':''}" data-cqdc="${hasCQDC?1:0}">
+    <div class="card-header">
+      <span class="card-title">${i+1}. ${lbl}</span>
+      <span class="card-badges">
+        <span class="hao-badge">Hào ${q.hao}⚡</span>
+        ${chuLt?`<span class="chu-badge" style="color:${chuColor}">${chuLt}</span>`:''}
+      </span>
+    </div>
+    <div class="que-cols">
+      <div class="que-col col-chinh">
+        <div class="col-head">Chính</div>
+        <div class="que-slot">${vach(q.thuong)}${pill(q.thuong)}</div>
+        <hr class="sep-line">
+        <div class="que-slot">${vach(q.ha)}${pill(q.ha)}</div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="que-col col-ho">
+        <div class="col-head">Hỗ</div>
+        <div class="que-slot">${vach(q.hoThuong)}${pill(q.hoThuong)}</div>
+        <hr class="sep-line">
+        <div class="que-slot">${vach(q.hoHa)}${pill(q.hoHa)}</div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="que-col col-bien">
+        <div class="col-head">Biến</div>
+        <div class="que-slot">${vach(q.bienThuong)}${pill(q.bienThuong)}</div>
+        <hr class="sep-line">
+        <div class="que-slot">${vach(q.bienHa)}${pill(q.bienHa)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLucResult(results,target,cid,taQuai){
+  const area=document.getElementById('luc_result_'+cid);
+  area.innerHTML=''; area.classList.add('visible');
+
+  const lc=tinhLucToanBoTach(results,target);
+  const {duocSinhP,duocTroH,biKhacQ,haoTanC,haoKhacT,cqdcBonus,cqdcKTs,tongNet}=lc;
+  const n=results.length;
+  const isTA=target===taQuai;
+  const ltTarget=lucThan(taQuai,target);
+  let html='';
+
+  if(cqdcKTs.length>0){
+    const cq=results.map((q,i)=>{
+      if(!cqdcKTs.includes(i+1)) return null;
+      const pos={1:q.thuong,2:q.ha,3:q.hoThuong,4:q.hoHa,5:q.bienThuong,6:q.bienHa};
+      return phatHienCQDC(pos,target);
+    }).find(x=>x&&x.active);
+    html+=`<div class="cqdc-banner">
+      <div class="cqdc-icon">⚔</div>
+      <div>
+        <div class="cqdc-title">CÔ QUÂN ĐỘC CHIẾN — Kích hoạt tại KT ${cqdcKTs.join(', ')}</div>
+        <div class="cqdc-desc">${ten(target)} chiếm ${cq?.soLuong||3}/4 vị trí Chính+Hỗ, không P không H, đối diện Q một mình. Nội lực tự sinh — bonus ×${cq?.heSo||1.5} → <b style="color:#ff9a3c">+${cqdcBonus.toFixed(3)}</b>.</div>
+      </div>
+    </div>`;
+  }
+
+  if(isTA){
+    const tongCong=duocSinhP+duocTroH+cqdcBonus;
+    const tongTruCQ=biKhacQ+haoTanC;
+    let head,vClass,desc;
+    if(tongNet>1.5){ head='✦ TA — Lực Mạnh, Ổn Thoả'; vClass='pos'; desc=`Tổng điểm dương rõ rệt (${fmtS(tongNet)}). TA đang ở thế thuận lợi.`; }
+    else if(tongNet>0.3){ head='✦ TA — Lực Nhẹ Thuận'; vClass='pos'; desc=`Tổng điểm dương nhẹ (${fmtS(tongNet)}). Các yếu tố bồi trợ đủ cân bằng tổn hao.`; }
+    else if(tongNet>-0.3){ head='✦ TA — Bình Hoà, Giằng Co'; vClass='neu'; desc=`Tổng điểm gần trung lập (${fmtS(tongNet)}). Cục diện giằng co.`; }
+    else if(tongNet>-1.5){ head='✦ TA — Lực Nhẹ Nghịch'; vClass='neg'; desc=`Tổng điểm âm nhẹ (${fmtS(tongNet)}). Cần xem rõ nguyên nhân âm.`; }
+    else { head='✦ TA — Lực Mạnh Nghịch, Bất Cập'; vClass='neg'; desc=`Tổng điểm âm rõ rệt (${fmtS(tongNet)}). Thế bất ổn, nguy hại.`; }
+
+    html+=`<div class="verdict-banner ${vClass}">
+      <div class="verdict-score"><div class="verdict-score-num">${fmtS(tongNet)}</div><div class="verdict-score-label">TA · ${n} KT</div></div>
+      <div class="verdict-text"><div class="verdict-headline">${head}</div><div class="verdict-desc">${desc}</div></div>
+    </div>`;
+
+    html+=`<div class="score-grid">
+      <div class="score-row positive"><div class="score-label"><b>Được Sinh bởi P / P'</b><br>Nguồn lực bồi trợ trực tiếp cho TA</div><div class="score-val">+${duocSinhP.toFixed(3)}</div></div>
+      ${duocTroH>0?`<div class="score-row positive"><div class="score-label"><b>Được Trợ bởi H</b><br>Huynh đệ đồng hành phụ trợ</div><div class="score-val">+${duocTroH.toFixed(3)}</div></div>`:''}
+      ${cqdcBonus>0?`<div class="score-row positive" style="border-color:rgba(255,154,60,0.4);background:rgba(255,154,60,0.07)"><div class="score-label" style="color:#ff9a3c"><b>⚔ Nội Lực Cô Quân</b></div><div class="score-val" style="color:#ff9a3c">+${cqdcBonus.toFixed(3)}</div></div>`:''}
+      <div class="divider-line"></div>
+      ${biKhacQ>0?`<div class="score-row warn"><div class="score-label"><b>⚠ Bị Khắc bởi Q / Q'</b><br>Áp lực, trở ngại, nguy cơ trực tiếp</div><div class="score-val">−${biKhacQ.toFixed(3)}</div></div>`:''}
+      ${haoTanC>0?`<div class="score-row warn"><div class="score-label"><b>⚠ Hao Tán bởi C / C'</b><br>Sinh dưỡng C làm tiêu hao lực</div><div class="score-val">−${haoTanC.toFixed(3)}</div></div>`:''}
+      ${haoKhacT>0?`<div class="score-row neutral"><div class="score-label"><b>Hao Sức do Khắc T / T'</b><br>Vận động kiếm Tài — hợp lẽ</div><div class="score-val">−${haoKhacT.toFixed(3)}</div></div>`:''}
+    </div>`;
+
+    if(tongNet<=0){
+      if(tongTruCQ>0&&tongCong<tongTruCQ){
+        html+=`<div class="canh-bao-block xau"><div class="canh-bao-title">🔴 Âm do C & Q — Tiêu cực, nghiêm trọng</div><div class="canh-bao-body">Điểm trừ C/Q (<b>${tongTruCQ.toFixed(3)}</b>) vượt điểm cộng P/H (<b>${tongCong.toFixed(3)}</b>).</div></div>`;
+      } else if(tongTruCQ===0&&haoKhacT>0){
+        html+=`<div class="canh-bao-block trung"><div class="canh-bao-title">🟡 Âm do Khắc T — Hợp lẽ, vận động kiếm Tài</div><div class="canh-bao-body">Hao sức kiếm T (<b>−${haoKhacT.toFixed(3)}</b>), không kèm C/Q.</div></div>`;
+      } else if(tongTruCQ>0&&haoKhacT>0){
+        html+=`<div class="canh-bao-block xau"><div class="canh-bao-title">🔴 Tài Sinh Nguy Hại</div><div class="canh-bao-body">Kiếm T đi kèm hao tổn từ C/Q (<b>−${tongTruCQ.toFixed(3)}</b>).</div></div>`;
+      }
+    } else {
+      html+=`<div class="canh-bao-block tot"><div class="canh-bao-title">✅ Dương — Cục diện thuận lợi hơn</div><div class="canh-bao-body">Điểm cộng (<b>+${tongCong.toFixed(3)}</b>) đủ bù đắp áp lực (<b>−${tongTruCQ.toFixed(3)}</b>).</div></div>`;
+    }
+  } else {
+    const tenLT=`${ten(target)} (${ltTarget})`;
+    let head,vClass,desc;
+    if(tongNet>0.3){ head=`✦ ${tenLT} — Có Lực, Mạnh`; vClass='pos'; desc=`Điểm lực dương (${fmtS(tongNet)}).`; }
+    else if(tongNet>-0.3){ head=`✦ ${tenLT} — Bình Hoà`; vClass='neu'; desc=`Điểm lực gần trung lập (${fmtS(tongNet)}).`; }
+    else { head=`✦ ${tenLT} — Bất Ổn, Yếu`; vClass='neg'; desc=`Điểm lực âm (${fmtS(tongNet)}).`; }
+
+    html+=`<div class="verdict-banner ${vClass}">
+      <div class="verdict-score"><div class="verdict-score-num">${fmtS(tongNet)}</div><div class="verdict-score-label">${ten(target)} · ${n} KT</div></div>
+      <div class="verdict-text"><div class="verdict-headline">${head}</div><div class="verdict-desc">${desc}</div></div>
+    </div>
+    <div class="score-grid">
+      ${duocSinhP>0?`<div class="score-row positive"><div class="score-label"><b>Được Sinh</b></div><div class="score-val">+${duocSinhP.toFixed(3)}</div></div>`:''}
+      ${duocTroH>0?`<div class="score-row positive"><div class="score-label"><b>Được Trợ</b></div><div class="score-val">+${duocTroH.toFixed(3)}</div></div>`:''}
+      ${cqdcBonus>0?`<div class="score-row positive"><div class="score-label"><b>⚔ Nội Lực Cô Quân</b></div><div class="score-val">+${cqdcBonus.toFixed(3)}</div></div>`:''}
+      ${biKhacQ>0?`<div class="score-row negative"><div class="score-label"><b>Bị Khắc</b></div><div class="score-val">−${biKhacQ.toFixed(3)}</div></div>`:''}
+      ${haoTanC>0?`<div class="score-row negative"><div class="score-label"><b>Hao Tán</b></div><div class="score-val">−${haoTanC.toFixed(3)}</div></div>`:''}
+      ${haoKhacT>0?`<div class="score-row negative"><div class="score-label"><b>Hao do Khắc</b></div><div class="score-val">−${haoKhacT.toFixed(3)}</div></div>`:''}
+    </div>`;
+  }
+  area.innerHTML=html;
+}
+
+function renderResults(cid,results,sT,sH,sD){
+  const area=document.getElementById(cid);
+  area.innerHTML=''; area.classList.add('visible');
+  const taQuai=xacDinhTaQuai(results[0]);
+
+  const legendHTML=`<div class="legend-bar">
+    <div class="legend-ta">TA = ${vach(taQuai)} <b style="color:${LT_COLOR['TA']}">${ten(taQuai)}</b> <span style="color:var(--text-dim);font-weight:400">${HANH[taQuai]} · ${AM_DUONG[taQuai]==='D'?'Dương':'Âm'}</span></div>
+    ${[['P','Phụ Mẫu'],["P'",'Phụ Mẫu'],['C','Chi Hao'],["C'",'Chi Hao'],['T','Tài'],["T'",'Tài'],['Q','Quan'],["Q'",'Quan'],['H','Huynh']].map(([k,v])=>
+      `<span style="color:var(--text-dim)"><b style="color:${LT_COLOR[k]||'#aaa'}">${k}</b> ${v}</span>`
+    ).join('')}
+  </div>`;
+
+  const toolbarHTML=`<div class="result-toolbar">
+    <span class="hint">Tổng ${results.length} quẻ · Input: ${sT}, ${sH}, ${sD}</span>
+    <div class="filter-pills" id="filters_${cid}">
+      <button class="pill-btn active" type="button" onclick="filterCards('${cid}','all',this)">Tất cả</button>
+      <button class="pill-btn" type="button" onclick="filterCards('${cid}','chinh',this)">Chỉ Quẻ Chính</button>
+      <button class="pill-btn" type="button" onclick="filterCards('${cid}','cqdc',this)">Có CQDC</button>
+    </div>
+  </div>`;
+
+  const cards=`<div class="que-grid" id="grid_${cid}">${results.map((q,i)=>makeCard(q,i,taQuai)).join('')}</div>`;
+
+  const lucSec=`<div class="luc-section">
+    <div class="luc-title">⚡ Tính Lực Lục Thân</div>
+    <div class="luc-form">
+      <div class="que-select-group">
+        <label>Chọn lục thân cần xét</label>
+        <select id="ls_${cid}">
+          <option value="">— Chọn —</option>
+          ${QUE_TEN.slice(1).map((t,i)=>{
+            const lt=lucThan(taQuai,i+1);
+            const isTA=(i+1)===taQuai;
+            return `<option value="${i+1}"${isTA?' selected':''}>${t} (${HANH[i+1]}) — ${lt}${isTA?' ← TA':''}</option>`;
+          }).join('')}
+        </select>
+      </div>
+      <button class="btn primary" onclick="tinhLuc('${cid}')">Tính Lực</button>
+    </div>
+    <div class="luc-result" id="luc_result_${cid}"></div>
+  </div>`;
+
+  area.innerHTML=legendHTML+toolbarHTML+cards+lucSec;
+  area._results=results;
+  area._taQuai=taQuai;
+  area._meta={cid,sT,sH,sD};
+
+  window.LienHoaApp={cid,results,taQuai,sT,sH,sD};
+  window.dispatchEvent(new CustomEvent('lianhua:rendered',{detail:window.LienHoaApp}));
+  updateModuleStatuses('Đã nhận dữ liệu quẻ');
+
+  if(document.getElementById('optAutoLuc')?.checked){
+    renderLucResult(results,taQuai,cid,taQuai);
+  }
+}
+
+function filterCards(cid,mode,btn){
+  const wrap=document.getElementById('filters_'+cid);
+  wrap?.querySelectorAll('.pill-btn').forEach(b=>b.classList.remove('active'));
+  btn?.classList.add('active');
+  document.querySelectorAll(`#grid_${cid} .que-card`).forEach((card,idx)=>{
+    if(mode==='all') card.style.display='';
+    else if(mode==='chinh') card.style.display=idx===0?'':'none';
+    else if(mode==='cqdc') card.style.display=card.dataset.cqdc==='1'?'':'none';
+  });
+}
+
+function tinhLuc(cid){
+  const sel=document.getElementById('ls_'+cid);
+  const tq=parseInt(sel.value);
+  if(!tq){alert('Vui lòng chọn lục thân cần xét');return;}
+  const area=document.getElementById(cid);
+  if(!area._results) return;
+  renderLucResult(area._results,tq,cid,area._taQuai);
+}
+
+function compute(tab){
+  let sT,sH,sD;
+  if(tab===1){
+    sT=parseInt(document.getElementById('t1_thuong').value);
+    sH=parseInt(document.getElementById('t1_ha').value);
+    if(isNaN(sT)||isNaN(sH)){alert('Vui lòng nhập Số Thượng và Số Hạ');return;}
+    sD=sT+sH;
+  } else {
+    sT=parseInt(document.getElementById('t2_thuong').value);
+    sH=parseInt(document.getElementById('t2_ha').value);
+    sD=parseInt(document.getElementById('t2_hao').value);
+    if(isNaN(sT)||isNaN(sH)||isNaN(sD)){alert('Vui lòng nhập đủ 3 số');return;}
+  }
+  renderResults(`result${tab}`,tinhDay(sT,sH,sD),sT,sH,tab===1?`${sT}+${sH}=${sD}`:sD);
+}
+
+function randomInput(tab){
+  if(tab===1){
+    document.getElementById('t1_thuong').value=Math.floor(Math.random()*64)+1;
+    document.getElementById('t1_ha').value=Math.floor(Math.random()*64)+1;
+  } else {
+    document.getElementById('t2_thuong').value=Math.floor(Math.random()*64)+1;
+    document.getElementById('t2_ha').value=Math.floor(Math.random()*64)+1;
+    document.getElementById('t2_hao').value=Math.floor(Math.random()*36)+1;
+  }
+}
+
+function clearAll(tab){
+  const ids=tab===1?['t1_thuong','t1_ha']:['t2_thuong','t2_ha','t2_hao'];
+  ids.forEach(id=>document.getElementById(id).value='');
+  const r=document.getElementById(`result${tab}`);
+  r.innerHTML=''; r.classList.remove('visible');
+}
+
+function switchTab(n){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+}
+
+function toggleOptionsPanel(){
+  document.getElementById('optionsPanel')?.classList.toggle('open');
+}
+
+function applyDisplayOptions(){
+  const density=document.getElementById('optDensity')?.value||'normal';
+  const showLt=!!document.getElementById('optShowLt')?.checked;
+  document.body.classList.toggle('compact-cards',density==='compact');
+  document.body.classList.toggle('hide-lt',!showLt);
+}
+
+function setAllModulesOpen(open){
+  document.querySelectorAll('#modulesDock .module-slot').forEach(el=>el.open=open);
+}
+
+function updateModuleStatuses(label){
+  document.querySelectorAll('#modulesDock .mod-status').forEach(el=>{
+    el.textContent=label;
+    el.classList.add('ready');
+  });
+}
+
+function copySummary(){
+  const app=window.LienHoaApp;
+  if(!app?.results?.length){alert('Hãy lập quẻ trước khi sao chép.');return;}
+  const q1=app.results[0];
+  const lines=[
+    `Liên Hoa Độn | TA: ${ten(app.taQuai)} (${HANH[app.taQuai]}) | Số vòng: ${app.results.length}`,
+    `Quẻ Chính: ${ten(q1.thuong)}/${ten(q1.ha)} · Hỗ: ${ten(q1.hoThuong)}/${ten(q1.hoHa)} · Biến: ${ten(q1.bienThuong)}/${ten(q1.bienHa)} · Hào ${q1.hao}`
+  ];
+  navigator.clipboard?.writeText(lines.join('\n')).catch(()=>{});
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){
+    const activeTab=document.querySelector('.tab-btn.active');
+    const tabNum=activeTab&&activeTab.textContent.includes('Hào Động')?2:1;
+    compute(tabNum);
+  }
+});
+</script>
+
+<!-- Thư viện Âm Lịch (bắt buộc trước calendar-core.js) -->
+<script src="https://cdn.jsdelivr.net/npm/@nghiavuive/lunar_date_vi@latest/dist/index.umd.js"></script>
+<!-- Calendar Core – phải nằm cùng thư mục với file HTML này -->
+<script src="calendar-core.js"></script>
+<!-- ===== MODULES (cùng thư mục với file này) ===== -->
+<script src="khongthoituong.js" defer></script>
+<script src="chuyentuong.js" defer></script>
+<script src="dichtu.js" defer></script>
+<script src="dichtuplus.js" defer></script>
+<script src="thedung.js" defer></script>
+<script src="trangthai.js" defer></script>
+</body>
+</html>
